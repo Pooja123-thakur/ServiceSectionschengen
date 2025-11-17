@@ -1,0 +1,4299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Service Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* VISA SERVICE PAGE STYLES */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Header Navigation */
+        .navbar {
+            background: white;
+            padding: 15px 0;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563EB;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #2563EB;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #1e40af;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        /* PAGE 1: VISA SERVICE MAIN */
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .header h1 {
+            color: #1a202c;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Service Icons Navigation - IMPROVED ALIGNMENT */
+        .service-icons-nav {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.6s ease-out;
+            flex-wrap: wrap;
+            padding: 0;
+            max-width: 100%;
+        }
+
+        .service-icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            flex: 1;
+            min-width: 150px;
+            max-width: 200px;
+            padding: 30px 20px;
+            border-radius: 12px;
+            margin: 5px;
+        }
+
+        .service-icon-item:hover {
+            transform: translateY(-8px);
+            background: rgba(37, 99, 235, 0.05);
+        }
+
+        .service-icon-item.active {
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Service Icon - NO BACKGROUND */
+        .service-icon {
+            font-size: 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .service-icon-item:nth-child(1) .service-icon {
+            animation-delay: 0s;
+        }
+
+        .service-icon-item:nth-child(2) .service-icon {
+            animation-delay: 0.2s;
+        }
+
+        .service-icon-item:nth-child(3) .service-icon {
+            animation-delay: 0.4s;
+        }
+
+        .service-icon-item:nth-child(4) .service-icon {
+            animation-delay: 0.6s;
+        }
+
+        .service-icon-item:nth-child(5) .service-icon {
+            animation-delay: 0.8s;
+        }
+
+        .service-icon-item:hover .service-icon {
+            transform: scale(1.25) rotate(10deg);
+        }
+
+        .service-icon-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a202c;
+            text-align: center;
+            max-width: 100%;
+        }
+
+        /* Hero Banner Section with Blurred Background */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.95) 0%, rgba(30, 64, 175, 0.95) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><defs><filter id="blur"><feGaussianBlur in="SourceGraphic" stdDeviation="15" /></filter></defs><g filter="url(%23blur)"><rect width="150" height="180" fill="%234CAF50" opacity="0.3"/><circle cx="1000" cy="100" r="80" fill="%232196F3" opacity="0.3"/><path d="M 600 50 Q 700 150 600 250" stroke="%23FF9800" stroke-width="60" fill="none" opacity="0.2"/></g></svg>');
+            background-size: cover, cover;
+            background-position: center, center;
+            background-attachment: fixed;
+            color: white;
+            padding: 60px 40px;
+            border-radius: 12px;
+            margin-bottom: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            animation: fadeInUp 0.7s ease-out;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.8) 0%, rgba(30, 64, 175, 0.8) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-button {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: 2px solid white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-button.primary {
+            background: white;
+            color: #2563EB;
+        }
+
+        .hero-button.secondary {
+            background: transparent;
+            color: white;
+            display: none;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-benefits {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+
+        /* Services Info Section */
+        .services-info {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .services-info-header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .services-info-icon {
+            font-size: 3rem;
+            color: #2563EB;
+        }
+
+        .services-info-content h3 {
+            color: #2563EB;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .services-info-content p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        /* Service Features Grid - 5 in one row */
+        .service-appointment-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background: #f7fafc;
+            padding: 25px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05) 0%, rgba(37, 99, 235, 0) 100%);
+            transition: top 0.3s ease;
+            z-index: 0;
+        }
+
+        .feature-box:hover {
+            background: #eef2ff;
+            border-color: #2563EB;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+        }
+
+        .feature-box:hover::before {
+            top: 0;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: #2563EB;
+            transition: transform 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-box:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .feature-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-button {
+            background: #2563EB;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-button:hover {
+            background: #1e40af;
+            transform: scale(1.05);
+        }
+
+        /* Appointment Box - Special styling */
+        .appointment-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+        }
+
+        .appointment-box .feature-icon {
+            color: white;
+        }
+
+        .appointment-box .feature-title {
+            color: white;
+        }
+
+        .appointment-box:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a3f95 100%);
+            border-color: #764ba2;
+        }
+
+        .appointment-box .feature-button {
+            background: white;
+            color: #667eea;
+            border: none;
+        }
+
+        .appointment-box .feature-button:hover {
+            background: #f0f0f0;
+            color: #764ba2;
+        }
+
+        /* Process Steps with Step-by-Step Animation */
+        .process-section {
+            margin-top: 60px;
+            animation: fadeInUp 0.9s ease-out;
+        }
+
+        .process-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 50px;
+        }
+
+        .process-container {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        /* Horizontal timeline line */
+        .timeline-line {
+            position: absolute;
+            top: 35px;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: linear-gradient(90deg, #2563EB 0%, #1e40af 100%);
+            z-index: 0;
+        }
+
+        .process-step {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            animation: slideInFromRight 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .process-step:nth-child(1) { animation-delay: 0s; }
+        .process-step:nth-child(2) { animation-delay: 0.2s; }
+        .process-step:nth-child(3) { animation-delay: 0.4s; }
+        .process-step:nth-child(4) { animation-delay: 0.6s; }
+        .process-step:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .step-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.15);
+            border-color: #2563EB;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #2563EB 0%, #1e40af 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: white;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.3);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .step-card:hover .step-number {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .step-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-description {
+            font-size: 0.8rem;
+            color: #4a5568;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        /* PAGE 2: VISA GUIDE STYLES */
+        .guide-header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: white;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .guide-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .guide-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* User Info Cards */
+        .user-info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .user-info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #2563EB;
+            transition: all 0.3s ease;
+        }
+
+        .user-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .user-info-card h3 {
+            color: #2563EB;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .user-info-card p {
+            color: #1a202c;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Country Selection Section */
+        .country-selection-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 50px;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        .country-selection-section h2 {
+            color: #1a202c;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .dropdown-container {
+            margin-bottom: 30px;
+        }
+
+        .dropdown-label {
+            color: #2563EB;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .country-dropdown {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: white;
+            color: #1a202c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .country-dropdown:hover {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .country-dropdown:focus {
+            outline: none;
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Alphabet Filter */
+        .alphabet-filter {
+            margin: 30px 0;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .alphabet-filter-label {
+            color: #1a202c;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .alphabet-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .alphabet-btn {
+            padding: 8px 12px;
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2563EB;
+            transition: all 0.2s ease;
+        }
+
+        .alphabet-btn:hover {
+            background: #eef2ff;
+            border-color: #2563EB;
+        }
+
+        .alphabet-btn.active {
+            background: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+
+        /* Countries Grid */
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            animation: fadeInUp 0.9s ease-out;
+        }
+
+        .country-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .country-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2563EB 0%, #1e40af 100%);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .country-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.3);
+            border-color: #2563EB;
+        }
+
+        .country-card:hover::before {
+            left: 0;
+        }
+
+        .country-flag {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .country-card:hover .country-flag {
+            transform: scale(1.3) rotate(5deg);
+        }
+
+        .country-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a202c;
+            transition: color 0.3s ease;
+        }
+
+        .country-card:hover .country-name {
+            color: white;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            color: #718096;
+            font-size: 1.1rem;
+            display: none;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* PAGE 3: COUNTRY DETAIL STYLES */
+        .hero {
+            background: linear-gradient(135deg, #2563EB 0%, #1e40af 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .breadcrumb {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+        .detail-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Single Row Quick Info - 4 Columns */
+        .quick-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .info-card {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #2563EB;
+            transition: all 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 180px;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.15);
+        }
+
+        .info-icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .info-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .info-content {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #2563EB;
+            display: inline-block;
+        }
+
+        .section-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            line-height: 1.8;
+        }
+
+        .section-content h3 {
+            color: #2563EB;
+            margin: 20px 0 15px 0;
+            font-size: 1.2rem;
+        }
+
+        .section-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .section-content ul,
+        .section-content ol {
+            margin: 15px 0 15px 25px;
+        }
+
+        .section-content li {
+            margin-bottom: 10px;
+            color: #4a5568;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #2563EB 0%, #1e40af 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 14px 35px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #2563EB;
+            transform: scale(1.05);
+        }
+
+        .cta-button.primary {
+            background: white;
+            color: #2563EB;
+        }
+
+        .cta-button.primary:hover {
+            background: #f7fafc;
+        }
+
+        .faq-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            background: #f7fafc;
+            font-weight: 600;
+            color: #2563EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #eef2ff;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            color: #4a5568;
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* SERVICE PAGE STYLES */
+        .service-section {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 12px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .service-header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 30px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: #2563EB;
+        }
+
+        .service-content h3 {
+            color: #2563EB;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .service-content p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        .content-section h3 {
+            color: #2563EB;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .content-section p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .content-section ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-section li {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        .problem-list {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .problem-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .problem-list li:before {
+            content: "•";
+            color: #2563EB;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .process-step-card {
+            background: #f7fafc;
+            padding: 25px 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        .process-step-card:hover {
+            background: #eef2ff;
+            border-color: #2563EB;
+            transform: translateY(-5px);
+        }
+
+        .process-step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #2563EB 0%, #1e40af 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: white;
+            margin: 0 auto 15px;
+        }
+
+        .process-step-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .process-step-description {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        /* Benefits Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .benefit-card {
+            background: #f7fafc;
+            padding: 25px 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 250px;
+        }
+
+        .benefit-card:hover {
+            background: #eef2ff;
+            border-color: #2563EB;
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #2563EB;
+        }
+
+        .benefit-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 10px;
+        }
+
+        .benefit-description {
+            font-size: 0.9rem;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* BOOKING MODAL STYLES */
+        :root {
+            --primary-color: #2563EB;
+            --primary-dark: #1e40af;
+            --primary-light: #3b82f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f9fafb;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+            background: none;
+            border: none;
+        }
+
+        .modal-close:hover { color: var(--text-dark); }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .booking-modal .modal-content {
+            max-width: 900px;
+            padding: 50px;
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .booking-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 0;
+        }
+
+        .booking-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .booking-step-number {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 10px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        .booking-step.active .booking-step-number {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: scale(1.2);
+        }
+
+        .booking-step.completed .booking-step-number {
+            background: #10b981;
+            color: var(--white);
+        }
+
+        .booking-step-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .booking-step.active .booking-step-label {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .booking-form-content {
+            min-height: 400px;
+            padding-bottom: 20px;
+        }
+
+        .service-selection-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .service-option {
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+
+        .service-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .service-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .service-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .service-option.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .service-option .icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-option .title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .counter-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .counter-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .counter-btn {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .counter-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .counter-value {
+            font-size: 1.3rem;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .form-field {
+            margin-bottom: 20px;
+        }
+
+        .form-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-field.required label::after {
+            content: ' *';
+            color: #ef4444;
+        }
+
+        .form-field input,
+        .form-field select,
+        .form-field textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-field input:focus,
+        .form-field select:focus,
+        .form-field textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .traveler-section {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .traveler-header {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .section-divider {
+            border-top: 2px solid #e5e7eb;
+            margin: 25px 0;
+            padding-top: 20px;
+        }
+
+        .section-divider h4 {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .booking-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn-nav {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-nav.btn-prev {
+            background: #e5e7eb;
+            color: var(--text-dark);
+        }
+
+        .btn-nav.btn-next,
+        .btn-nav.btn-submit {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .cost-summary {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cost-item:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            padding-top: 15px;
+            margin-top: 10px;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .country-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .country-item {
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .country-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .country-item.selected {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .country-item .flag {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .country-item .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .country-stay {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* New styles for country-specific hotel sections */
+        .country-hotel-section {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .flight-leg-section {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #10b981;
+        }
+
+        .insurance-section {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #10b981;
+        }
+
+        .special-notes-section {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f59e0b;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .service-appointment-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .process-container {
+                flex-direction: column;
+            }
+
+            .timeline-line {
+                top: auto;
+                left: 35px;
+                right: auto;
+                width: 3px;
+                height: 100%;
+            }
+
+            .quick-info {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .hero-banner {
+                grid-template-columns: 1fr;
+            }
+
+            .service-icons-nav {
+                gap: 0;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1, .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-banner {
+                padding: 40px 20px;
+                grid-template-columns: 1fr;
+            }
+
+            .service-appointment-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .process-container {
+                flex-direction: column;
+            }
+
+            .quick-info {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .countries-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav-btn {
+                width: 100%;
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+
+            .navbar-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .user-info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .service-icon {
+                font-size: 3rem;
+            }
+
+            .service-icon-label {
+                max-width: 70px;
+                font-size: 0.85rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-selection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-modal .modal-content {
+                padding: 30px;
+            }
+
+            .country-selector {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">🌍 Visa Services</div>
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showPage('service', this)">Services</button>
+                <button class="nav-btn" onclick="showPage('guide', this)">Country Guide</button>
+                <button class="nav-btn" onclick="showPage('detail', this)">Visa Details</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: VISA SERVICE -->
+    <div id="service" class="page active">
+        <div class="container">
+            <div class="header">
+                <h1>🌍 Visa Services</h1>
+                <p>Expert Visa Solutions for Every Journey</p>
+            </div>
+
+            <!-- Service Icons Navigation -->
+            <div class="service-icons-nav">
+                <div class="service-icon-item active" onclick="activateService(this, 0)">
+                    <div class="service-icon">🗺️</div>
+                    <div class="service-icon-label">Visa Assistance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 1)">
+                    <div class="service-icon">✈️</div>
+                    <div class="service-icon-label">Flight Itinerary</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 2)">
+                    <div class="service-icon">🏨</div>
+                    <div class="service-icon-label">Hotel Booking</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 3)">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-icon-label">Travel Insurance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 4)">
+                    <div class="service-icon">💎</div>
+                    <div class="service-icon-label">Combo Deal</div>
+                </div>
+            </div>
+
+            <!-- Hero Banner Section with Visa Assistance Content -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Trusted Visa Experts Since 2005</h2>
+                    <p>We provide comprehensive visa services for tourists, professionals, and students worldwide. Our dedicated team ensures a smooth, hassle-free application process with proven expertise and support at every step.</p>
+                    <div class="hero-buttons">
+                        <button class="hero-button primary" onclick="openBookingModal(event)">Book Now</button>
+                    </div>
+                </div>
+                <div class="hero-benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Visa Appointments</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Document Support</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Expert Guidance</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Travel Planning</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Complete Solutions</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Info Section -->
+            <div class="services-info">
+                <div class="services-info-header">
+                    <div class="services-info-icon">🗺️</div>
+                    <div class="services-info-content">
+                        <h3>Visa Assistance</h3>
+                        <p>Our professional visa team provides complete support for tourist visas, business visas, student visas, and more. We handle documentation, applications, and guidance with proven success across all visa types.</p>
+                    </div>
+                </div>
+
+                <!-- Service Features Grid -->
+                <div class="service-appointment-grid">
+                    <div class="feature-box" onclick="initializeGuide(); showPage('guide', document.querySelectorAll('.nav-btn')[1])">
+                        <div class="feature-icon">🗺️</div>
+                        <div class="feature-title">Select Country</div>
+                        <button class="feature-button">Click Here</button>
+                    </div>
+
+                    <div class="feature-box" onclick="goToUrl('/apply-visa')">
+                        <div class="feature-icon">📝</div>
+                        <div class="feature-title">Apply Visa</div>
+                        <button class="feature-button">Apply Now</button>
+                    </div>
+
+                    <div class="feature-box" onclick="goToUrl('/contact')">
+                        <div class="feature-icon">👨‍💼</div>
+                        <div class="feature-title">Expert Help</div>
+                        <button class="feature-button">Contact Us</button>
+                    </div>
+
+                    <div class="feature-box" onclick="goToUrl('/track-visa')">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-title">Track Status</div>
+                        <button class="feature-button">Track</button>
+                    </div>
+
+                    <div class="feature-box appointment-box" onclick="openBookingModal(event)">
+                        <div class="feature-icon">📅</div>
+                        <div class="feature-title">Book Appointment</div>
+                        <button class="feature-button">Schedule</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Process Steps with Step-by-Step Animation -->
+            <div class="process-section">
+                <h3 class="process-title">Steps for Process</h3>
+                <div class="process-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="process-step">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <div class="step-title">Initial Consultation</div>
+                            <div class="step-description">Meet with our visa experts to assess your requirements</div>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <div class="step-title">Document Collection</div>
+                            <div class="step-description">Gather and verify all required documents</div>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <div class="step-title">Application Filing</div>
+                            <div class="step-description">Submit applications with complete accuracy</div>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <div class="step-title">Interview Support</div>
+                            <div class="step-description">Prepare and guide through visa interview</div>
+                        </div>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-card">
+                            <div class="step-number">5</div>
+                            <div class="step-title">Post-Visa Support</div>
+                            <div class="step-description">Receive approval and travel guidance</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h2>Start Your Hassle-Free Visa Application</h2>
+                <p>Our expert team is available 24/7 to assist you with your visa application requirements.</p>
+                <div class="cta-buttons">
+                    <a class="cta-button primary" onclick="goToUrl('/flight-itinerary')">FAQ</a>
+                    <a class="cta-button" onclick="goToUrl('/contact')">Talk to Expert</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: VISA GUIDE -->
+    <div id="guide" class="page">
+        <style>
+            #guide { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+            #guide .container { color: white; }
+        </style>
+        <div class="container">
+            <div class="guide-header">
+                <h1>🌏 Visa Guide</h1>
+                <p>Your departure location and visa requirements</p>
+            </div>
+
+            <!-- User Info Section -->
+            <div class="user-info-section">
+                <div class="user-info-card">
+                    <h3>📍 Detected Country</h3>
+                    <p id="detectedCountry">Detecting...</p>
+                </div>
+                <div class="user-info-card">
+                    <h3>🌐 Nationality</h3>
+                    <p id="detectedNationality">Detecting...</p>
+                </div>
+                <div class="user-info-card">
+                    <h3>🗺️ Region</h3>
+                    <p id="detectedRegion">Detecting...</p>
+                </div>
+            </div>
+
+            <!-- Country Selection Section -->
+            <div class="country-selection-section">
+                <h2>🌍 Select Destination</h2>
+                
+                <div class="dropdown-container">
+                    <label class="dropdown-label">Choose Country:</label>
+                    <select class="country-dropdown" id="countrySelect" onchange="filterCountriesBySelected()">
+                        <option value="">-- All Countries --</option>
+                    </select>
+                </div>
+
+                <!-- Alphabet Filter -->
+                <div class="alphabet-filter">
+                    <label class="alphabet-filter-label">Filter:</label>
+                    <div class="alphabet-buttons" id="alphabetButtons"></div>
+                </div>
+            </div>
+
+            <div class="countries-grid" id="countriesGrid"></div>
+            <div class="no-results" id="noResults">❌ No countries found.</div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: COUNTRY DETAIL -->
+    <div id="detail" class="page">
+        <div class="hero">
+            <div class="breadcrumb">
+                <a onclick="showPage('guide', document.querySelectorAll('.nav-btn')[1])">Home</a> / 
+                <a onclick="showPage('guide', document.querySelectorAll('.nav-btn')[1])">Guide</a> / 
+                <span id="detailBreadcrumb">Select Country</span>
+            </div>
+            <h1 id="detailTitle">Visa Details</h1>
+            <p id="detailDescription">Select a country to view details</p>
+        </div>
+
+        <div class="detail-container" id="detailContent">
+            <div style="text-align: center; padding: 60px 20px; background: white; border-radius: 12px;">
+                <h2 style="color: #718096; font-size: 1.3rem;">No Country Selected</h2>
+                <p style="color: #a0aec0; margin: 10px 0 20px;">Select from Country Guide</p>
+                <button class="feature-button" onclick="showPage('guide', document.querySelectorAll('.nav-btn')[1])" style="padding: 12px 30px; background: #2563EB; color: white; border: none;">Go to Guide</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: FLIGHT ITINERARY -->
+    <div id="flight-itinerary" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>✈️ Flight Itinerary for Visa</h1>
+                <p>Verified flight reservations for your visa application without risk</p>
+            </div>
+
+            <!-- Service Icons Navigation -->
+            <div class="service-icons-nav">
+                <div class="service-icon-item" onclick="activateService(this, 0)">
+                    <div class="service-icon">🗺️</div>
+                    <div class="service-icon-label">Visa Assistance</div>
+                </div>
+                <div class="service-icon-item active" onclick="activateService(this, 1)">
+                    <div class="service-icon">✈️</div>
+                    <div class="service-icon-label">Flight Itinerary</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 2)">
+                    <div class="service-icon">🏨</div>
+                    <div class="service-icon-label">Hotel Booking</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 3)">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-icon-label">Travel Insurance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 4)">
+                    <div class="service-icon">💎</div>
+                    <div class="service-icon-label">Combo Deal</div>
+                </div>
+            </div>
+
+            <!-- Hero Banner Section with Flight Itinerary Content -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Trusted Flight Itinerary Experts Since 2005</h2>
+                    <p>We provide verified flight itineraries specifically for visa applications. No need to purchase actual tickets - we provide confirmed itineraries that embassies accept. Once your visa is approved, we help you book actual tickets.</p>
+                    <div class="hero-buttons">
+                        <button class="hero-button primary" onclick="openBookingModal(event)">Get Flight Itinerary</button>
+                    </div>
+                </div>
+                <div class="hero-benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>No Upfront Payment</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Embassy Approved</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>24-Hour Delivery</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Extended Validity</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Zero Risk</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flight Itinerary Section -->
+            <div class="service-section">
+                <div class="service-header">
+                    <div class="service-icon">✈️</div>
+                    <div class="service-content">
+                        <h3>Flight Itinerary For Schengen Visa - The Hassle-free Way</h3>
+                        <p>Getting the real flight itinerary for a Schengen visa is just like gambling with your money. One wrong move and you end up with non-refundable losses, huge confusion, stress and unwanted rejections. Without a flight itinerary your visa application won't move forward.</p>
+                    </div>
+                </div>
+
+                <!-- Why Choose Our Flight Itinerary Service -->
+                <div class="content-section">
+                    <h3>Why Choose Our Flight Itinerary Service?</h3>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🚫</div>
+                            <div class="benefit-title">No Financial Risk</div>
+                            <div class="benefit-description">No need to purchase actual tickets until your visa is approved. Save money and avoid non-refundable losses.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">⚡</div>
+                            <div class="benefit-title">Fast Processing</div>
+                            <div class="benefit-description">Get your verified flight itinerary within 24 hours. No delays in your visa application process.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">✅</div>
+                            <div class="benefit-title">Embassy Compliant</div>
+                            <div class="benefit-description">Our itineraries meet all embassy requirements with proper reservation details and airline information.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🔄</div>
+                            <div class="benefit-title">Easy Conversion</div>
+                            <div class="benefit-description">Once your visa is approved, we help convert your itinerary to actual tickets with no extra fees.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Section -->
+                <div class="content-section">
+                    <h3>Our Simple 3-Step Process</h3>
+                    
+                    <div class="process-steps">
+                        <div class="process-step-card">
+                            <div class="process-step-number">1</div>
+                            <div class="process-step-title">Share Your Travel Plans</div>
+                            <div class="process-step-description">Provide us with your travel dates and destinations. No payment required at this stage.</div>
+                        </div>
+                        
+                        <div class="process-step-card">
+                            <div class="process-step-number">2</div>
+                            <div class="process-step-title">Receive Verified Itinerary</div>
+                            <div class="process-step-description">We create and send you an embassy-ready flight itinerary within 24 hours.</div>
+                        </div>
+                        
+                        <div class="process-step-card">
+                            <div class="process-step-number">3</div>
+                            <div class="process-step-title">Extended Validity</div>
+                            <div class="process-step-description">Your itinerary remains valid until your visa decision, no matter how long it takes.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section">
+                    <h2>Ready to Get Your Flight Itinerary?</h2>
+                    <p>Our expert team is available 24/7 to assist you with your visa application requirements.</p>
+                    <div class="cta-buttons">
+                        <a class="cta-button primary" onclick="goToUrl('/flight-itinerary')">FAQ</a>
+                        <a class="cta-button" onclick="goToUrl('/contact')">Talk to Expert</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 5: HOTEL BOOKING -->
+    <div id="hotel-booking" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>🏨 Hotel Booking for Visa</h1>
+                <p>Verified hotel reservations for your visa application</p>
+            </div>
+
+            <!-- Service Icons Navigation -->
+            <div class="service-icons-nav">
+                <div class="service-icon-item" onclick="activateService(this, 0)">
+                    <div class="service-icon">🗺️</div>
+                    <div class="service-icon-label">Visa Assistance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 1)">
+                    <div class="service-icon">✈️</div>
+                    <div class="service-icon-label">Flight Itinerary</div>
+                </div>
+                <div class="service-icon-item active" onclick="activateService(this, 2)">
+                    <div class="service-icon">🏨</div>
+                    <div class="service-icon-label">Hotel Booking</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 3)">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-icon-label">Travel Insurance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 4)">
+                    <div class="service-icon">💎</div>
+                    <div class="service-icon-label">Combo Deal</div>
+                </div>
+            </div>
+
+            <!-- Hero Banner Section with Hotel Booking Content -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Trusted Hotel Reservation Experts Since 2005</h2>
+                    <p>We provide verified hotel reservations specifically for visa applications. No need to make actual bookings - we provide confirmed itineraries that embassies accept. Once your visa is approved, we help you book actual accommodations.</p>
+                    <div class="hero-buttons">
+                        <button class="hero-button primary" onclick="openBookingModal(event)">Get Hotel Reservation</button>
+                    </div>
+                </div>
+                <div class="hero-benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>24-Hour Delivery</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>No Upfront Payment</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Embassy Approved</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Flexible Dates</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Zero Risk</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotel Booking Section -->
+            <div class="service-section">
+                <div class="service-header">
+                    <div class="service-icon">🏨</div>
+                    <div class="service-content">
+                        <h3>HOTEL RESERVATION – 24 HOURS DELIVERY</h3>
+                        <p>DON'T BUY ACTUAL TICKETS - WE PROVIDE CONFIRMED ITINERARY - ONCE VISA APPROVED WE ISSUE ACTUAL TICKETS.</p>
+                        <p>Getting verified hotel reservations for your visa application has never been easier. We provide embassy-ready hotel confirmations without requiring upfront payment for actual bookings.</p>
+                    </div>
+                </div>
+
+                <!-- Why Choose Our Hotel Booking Service -->
+                <div class="content-section">
+                    <h3>Why Choose Our Hotel Reservation Service?</h3>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🚫</div>
+                            <div class="benefit-title">No Upfront Payment</div>
+                            <div class="benefit-description">No need to pay for actual hotel bookings until your visa is approved. Save your money and avoid cancellation fees.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">⚡</div>
+                            <div class="benefit-title">24-Hour Delivery</div>
+                            <div class="benefit-description">Get your verified hotel reservation within 24 hours of request. No delays in your visa application.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">✅</div>
+                            <div class="benefit-title">Embassy Approved</div>
+                            <div class="benefit-description">Our reservations meet all embassy requirements with proper hotel details and confirmation numbers.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🔄</div>
+                            <div class="benefit-title">Easy Conversion</div>
+                            <div class="benefit-description">Convert to actual booking once your visa is approved with no extra fees or hassle.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Process Section -->
+                <div class="content-section">
+                    <h3>Our Simple 3-Step Process</h3>
+                    
+                    <div class="process-steps">
+                        <div class="process-step-card">
+                            <div class="process-step-number">1</div>
+                            <div class="process-step-title">Share Your Stay Details</div>
+                            <div class="process-step-description">Provide us with your destination, travel dates, and accommodation preferences.</div>
+                        </div>
+                        
+                        <div class="process-step-card">
+                            <div class="process-step-number">2</div>
+                            <div class="process-step-title">Receive Hotel Reservation</div>
+                            <div class="process-step-description">We create and send you an embassy-ready hotel reservation within 24 hours.</div>
+                        </div>
+                        
+                        <div class="process-step-card">
+                            <div class="process-step-number">3</div>
+                            <div class="process-step-title">Book Actual Stay</div>
+                            <div class="process-step-description">Once visa is approved, we help you book actual accommodations with our partner hotels.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section">
+                    <h2>Need Hotel Reservation for Your Visa?</h2>
+                    <p>Get your verified hotel reservation within 24 hours with our professional service.</p>
+                    <div class="cta-buttons">
+                        <a class="cta-button primary" onclick="goToUrl('/hotel-reservation')">FAQ</a>
+                        <a class="cta-button" onclick="goToUrl('/contact')">Talk to Expert</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 6: TRAVEL INSURANCE -->
+    <div id="travel-insurance" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>🛡️ Travel Insurance for Visa</h1>
+                <p>Comprehensive travel insurance meeting embassy requirements</p>
+            </div>
+
+            <!-- Service Icons Navigation -->
+            <div class="service-icons-nav">
+                <div class="service-icon-item" onclick="activateService(this, 0)">
+                    <div class="service-icon">🗺️</div>
+                    <div class="service-icon-label">Visa Assistance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 1)">
+                    <div class="service-icon">✈️</div>
+                    <div class="service-icon-label">Flight Itinerary</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 2)">
+                    <div class="service-icon">🏨</div>
+                    <div class="service-icon-label">Hotel Booking</div>
+                </div>
+                <div class="service-icon-item active" onclick="activateService(this, 3)">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-icon-label">Travel Insurance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 4)">
+                    <div class="service-icon">💎</div>
+                    <div class="service-icon-label">Combo Deal</div>
+                </div>
+            </div>
+
+            <!-- Hero Banner Section with Travel Insurance Content -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Trusted Travel Insurance Experts Since 2005</h2>
+                    <p>We provide comprehensive travel insurance that meets all embassy requirements. Our policies offer adequate coverage for medical emergencies, repatriation, and more - ensuring your visa application meets all necessary criteria.</p>
+                    <div class="hero-buttons">
+                        <button class="hero-button primary" onclick="openBookingModal(event)">Get Travel Insurance</button>
+                    </div>
+                </div>
+                <div class="hero-benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Embassy Compliant</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Medical Coverage</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>24/7 Support</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Flexible Duration</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Competitive Pricing</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Travel Insurance Section -->
+            <div class="service-section">
+                <div class="service-header">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-content">
+                        <h3>TRAVEL INSURANCE – MEETS ALL EMBASSY REQUIREMENTS</h3>
+                        <p>DON'T BUY ACTUAL TICKETS - WE PROVIDE CONFIRMED ITINERARY - ONCE VISA APPROVED WE ISSUE ACTUAL TICKETS.</p>
+                        <p>Getting the right travel insurance for your visa application is crucial. We provide insurance that meets all embassy requirements with adequate coverage for medical emergencies, repatriation, and more.</p>
+                    </div>
+                </div>
+
+                <!-- Why Choose Our Travel Insurance Service -->
+                <div class="content-section">
+                    <h3>Why Choose Our Travel Insurance Service?</h3>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">✅</div>
+                            <div class="benefit-title">Embassy Compliant</div>
+                            <div class="benefit-description">Our policies meet all embassy requirements with adequate coverage amounts and necessary inclusions.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🏥</div>
+                            <div class="benefit-title">Medical Coverage</div>
+                            <div class="benefit-description">Comprehensive medical coverage for emergencies, hospitalization, and medical evacuation.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">⚡</div>
+                            <div class="benefit-title">Instant Certificate</div>
+                            <div class="benefit-description">Receive your insurance certificate immediately after purchase for quick visa processing.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">💰</div>
+                            <div class="benefit-title">Competitive Pricing</div>
+                            <div class="benefit-description">Get comprehensive coverage at competitive prices without compromising on quality.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coverage Details -->
+                <div class="content-section">
+                    <h3>What Our Travel Insurance Covers</h3>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🏥</div>
+                            <div class="benefit-title">Medical Emergencies</div>
+                            <div class="benefit-description">Coverage for hospitalization, doctor visits, and emergency medical treatment up to €100,000.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">✈️</div>
+                            <div class="benefit-title">Trip Cancellation</div>
+                            <div class="benefit-description">Protection if you need to cancel your trip due to covered reasons like illness or family emergency.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🧳</div>
+                            <div class="benefit-title">Lost Luggage</div>
+                            <div class="benefit-description">Coverage for lost, stolen, or delayed baggage during your travels with adequate compensation.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">🚑</div>
+                            <div class="benefit-title">Emergency Evacuation</div>
+                            <div class="benefit-description">Medical evacuation and repatriation in case of serious illness or injury during your trip.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section">
+                    <h2>Secure Your Travel Insurance Today</h2>
+                    <p>Get comprehensive travel insurance that meets all embassy requirements for your visa application.</p>
+                    <div class="cta-buttons">
+                        <a class="cta-button primary" onclick="goToUrl('/travel-insurance')">FAQ</a>
+                        <a class="cta-button" onclick="goToUrl('/contact')">Talk to Expert</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 7: COMBO DEAL -->
+    <div id="combo-deal" class="page">
+        <div class="container">
+            <div class="header">
+                <h1>💎 Combo Deal - Complete Visa Package</h1>
+                <p>Get all your visa documents in one convenient package</p>
+            </div>
+
+            <!-- Service Icons Navigation -->
+            <div class="service-icons-nav">
+                <div class="service-icon-item" onclick="activateService(this, 0)">
+                    <div class="service-icon">🗺️</div>
+                    <div class="service-icon-label">Visa Assistance</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 1)">
+                    <div class="service-icon">✈️</div>
+                    <div class="service-icon-label">Flight Itinerary</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 2)">
+                    <div class="service-icon">🏨</div>
+                    <div class="service-icon-label">Hotel Booking</div>
+                </div>
+                <div class="service-icon-item" onclick="activateService(this, 3)">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-icon-label">Travel Insurance</div>
+                </div>
+                <div class="service-icon-item active" onclick="activateService(this, 4)">
+                    <div class="service-icon">💎</div>
+                    <div class="service-icon-label">Combo Deal</div>
+                </div>
+            </div>
+
+            <!-- Hero Banner Section with Combo Deal Content -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Trusted Complete Visa Solution Since 2005</h2>
+                    <p>We provide all-in-one visa packages that include flight itinerary, hotel reservation, and travel insurance. Simplify your visa application process with our comprehensive combo deals designed to save you time and money.</p>
+                    <div class="hero-buttons">
+                        <button class="hero-button primary" onclick="openBookingModal(event)">Get Combo Deal</button>
+                    </div>
+                </div>
+                <div class="hero-benefits">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Complete Package</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Cost Savings</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Single Point Contact</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Faster Processing</strong></span>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✅</span>
+                        <span><strong>Expert Support</strong></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Combo Deal Section -->
+            <div class="service-section">
+                <div class="service-header">
+                    <div class="service-icon">💎</div>
+                    <div class="service-content">
+                        <h3>COMBO DEAL – COMPLETE VISA DOCUMENT PACKAGE</h3>
+                        <p>DON'T BUY ACTUAL TICKETS - WE PROVIDE CONFIRMED ITINERARY - ONCE VISA APPROVED WE ISSUE ACTUAL TICKETS.</p>
+                        <p>Simplify your visa application process with our all-in-one combo deal. Get flight itinerary, hotel reservation, and travel insurance in one convenient package at a discounted rate.</p>
+                    </div>
+                </div>
+
+                <!-- Why Choose Our Combo Deal Service -->
+                <div class="content-section">
+                    <h3>Why Choose Our Combo Deal Service?</h3>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">💰</div>
+                            <div class="benefit-title">Cost Effective</div>
+                            <div class="benefit-description">Save up to 30% compared to purchasing services separately. Get more value for your money.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">⏱️</div>
+                            <div class="benefit-title">Time Saving</div>
+                            <div class="benefit-description">Get all your visa documents from one provider instead of coordinating with multiple services.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">✅</div>
+                            <div class="benefit-title">Complete Solution</div>
+                            <div class="benefit-description">Everything you need for your visa application in one package - flight, hotel, and insurance.</div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">👨‍💼</div>
+                            <div class="benefit-title">Dedicated Support</div>
+                            <div class="benefit-description">Get personalized support from our visa experts who coordinate all aspects of your application.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Package Options -->
+                <div class="content-section">
+                    <h3>Choose Your Perfect Package</h3>
+                    
+                    <div class="benefits-grid">
+                        <div class="benefit-card">
+                            <div class="benefit-icon">📦</div>
+                            <div class="benefit-title">Basic Package</div>
+                            <div class="benefit-description">
+                                <ul style="text-align: left; margin: 0; padding-left: 15px;">
+                                    <li>Flight Itinerary</li>
+                                    <li>Hotel Reservation</li>
+                                    <li>24-hour delivery</li>
+                                </ul>
+                                <div style="margin-top: 15px; font-weight: bold; color: #2563EB;">$49</div>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card" style="border: 2px solid #2563EB; transform: scale(1.05);">
+                            <div class="benefit-icon">⭐</div>
+                            <div class="benefit-title">Standard Package</div>
+                            <div class="benefit-description">
+                                <ul style="text-align: left; margin: 0; padding-left: 15px;">
+                                    <li>Flight Itinerary</li>
+                                    <li>Hotel Reservation</li>
+                                    <li>Travel Insurance</li>
+                                    <li>24-hour delivery</li>
+                                </ul>
+                                <div style="margin-top: 15px; font-weight: bold; color: #2563EB;">$79</div>
+                            </div>
+                        </div>
+                        
+                        <div class="benefit-card">
+                            <div class="benefit-icon">👑</div>
+                            <div class="benefit-title">Premium Package</div>
+                            <div class="benefit-description">
+                                <ul style="text-align: left; margin: 0; padding-left: 15px;">
+                                    <li>All Standard Features</li>
+                                    <li>Visa Consultation</li>
+                                    <li>Document Review</li>
+                                    <li>Application Support</li>
+                                    <li>Priority Processing</li>
+                                </ul>
+                                <div style="margin-top: 15px; font-weight: bold; color: #2563EB;">$129</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="cta-section">
+                    <h2>Get Your Complete Visa Package Today</h2>
+                    <p>Save time and money with our all-in-one combo deals designed for hassle-free visa applications.</p>
+                    <div class="cta-buttons">
+                        <a class="cta-button primary" onclick="goToUrl('/combo-deal')">FAQ</a>
+                        <a class="cta-button" onclick="goToUrl('/contact')">Talk to Expert</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING MODAL -->
+    <div class="modal booking-modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBookingModal()">&times;</button>
+            <h2 class="modal-title">Book Your Visa Service</h2>
+
+            <div class="booking-steps">
+                <div class="booking-step active" data-step="1">
+                    <div class="booking-step-number">1</div>
+                    <div class="booking-step-label">Service</div>
+                </div>
+                <div class="booking-step" data-step="2">
+                    <div class="booking-step-number">2</div>
+                    <div class="booking-step-label">Travelers</div>
+                </div>
+                <div class="booking-step" data-step="3">
+                    <div class="booking-step-number">3</div>
+                    <div class="booking-step-label">Destination</div>
+                </div>
+                <div class="booking-step" data-step="4">
+                    <div class="booking-step-number">4</div>
+                    <div class="booking-step-label">Details</div>
+                </div>
+                <div class="booking-step" data-step="5">
+                    <div class="booking-step-number">5</div>
+                    <div class="booking-step-label">Review</div>
+                </div>
+            </div>
+
+            <div class="booking-form-content" id="bookingFormContent"></div>
+
+            <div class="booking-navigation">
+                <button class="btn-nav btn-prev" onclick="prevBookingStep()" style="display: none;">Previous</button>
+                <button class="btn-nav btn-next" onclick="nextBookingStep()">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR COUNTRY DETAILS -->
+    <div class="modal" id="countryModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-flag" id="modalFlag"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            
+            <div class="modal-section">
+                <h3>Visa Types Available</h3>
+                <p id="modalVisaTypes" style="color: var(--text-light);"></p>
+            </div>
+            
+            <div class="modal-section">
+                <h3>Required Documents (General)</h3>
+                <ul>
+                    <li>Valid passport with minimum 6 months validity</li>
+                    <li>Completed visa application form</li>
+                    <li>Recent passport-size photographs</li>
+                    <li>Proof of accommodation (hotel booking)</li>
+                    <li>Travel insurance</li>
+                    <li>Flight itinerary (booking)</li>
+                    <li>Bank statements (last 3-6 months)</li>
+                    <li>Employment letter or business registration</li>
+                    <li>Cover letter explaining purpose of visit</li>
+                    <li>Additional documents based on visa type</li>
+                </ul>
+            </div>
+            
+            <div class="modal-section">
+                <h3>Processing Time</h3>
+                <p style="color: var(--text-light);">Processing time varies by country and visa type. Typically ranges from 5-30 business days. We provide expedited services when available.</p>
+            </div>
+            
+            <div class="modal-section">
+                <button class="cta-button" style="width: 100%; margin-top: 10px;" onclick="closeModal()">Get Started with Your Application</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const visaDataJSON = {
+  "countries": [
+    {
+      "slug": "austria",
+      "name": "Austria",
+      "flag": "🇦🇹",
+      "processingTime": "2-4 weeks",
+      "visaFee": "€80",
+      "validity": "90 days in 180 days",
+      "successRate": "94%+ with complete documentation",
+      "overview": "Austria's Schengen visa is one of the most popular visas in Europe. As an Indian citizen, you can apply for a short-stay visa to visit Austria for tourism, business, or family visits.",
+      "visaCategories": [
+        {"type": "Tourist Visa", "description": "For leisure and sightseeing"},
+        {"type": "Business Visa", "description": "For business meetings and conferences"},
+        {"type": "Family Visit Visa", "description": "For visiting family members"},
+        {"type": "Transit Visa", "description": "For connecting flights"}
+      ],
+      "sections": [
+        {
+          "title": "Pre-Arrival Requirements",
+          "content": "Austria is part of the Schengen Area. You must have comprehensive travel insurance covering at least €30,000 for medical emergencies.",
+          "subsections": [
+            {"heading": "Eligibility:", "items": ["Valid Indian passport (minimum 6 months validity)", "Purpose: Tourism, business, or family visit", "Sufficient funds for stay", "Return ticket to India"]},
+            {"heading": "Documents Required:", "items": ["Valid Indian passport", "Completed Schengen visa application form", "Recent passport-sized photographs (35x40mm)", "Proof of accommodation", "Flight tickets (round-trip)", "Travel insurance (minimum €30,000 coverage)", "Proof of financial means", "Employment letter from employer"]}
+          ]
+        },
+        {
+          "title": "Application Process",
+          "content": "The application process for Austria is straightforward.",
+          "subsections": [{"heading": "Steps:", "items": ["Book an appointment at the Austrian visa center", "Gather all required documents", "Attend the visa appointment", "Biometric data collection", "Wait for decision (2-4 weeks)"]}]
+        },
+        {
+          "title": "Important Considerations",
+          "content": "Key points to remember when applying for Austria visa",
+          "subsections": [{"heading": "Key Points:", "items": ["Austria is part of Schengen Area", "Low rejection rate if documents complete", "Can travel freely across Schengen zone", "Return tickets must show fixed return date"]}]
+        }
+      ],
+      "faqs": [
+        {"question": "Is Austria visa valid for all Schengen countries?", "answer": "Yes, Austria visa is valid for all Schengen member states."},
+        {"question": "How long can I stay in Austria?", "answer": "Up to 90 days within a 180-day period."},
+        {"question": "Can I work with tourist visa?", "answer": "No, tourist visa does not permit work activity."},
+        {"question": "What is minimum bank balance?", "answer": "No fixed minimum, show sufficient funds (€50-100 per day)."},
+        {"question": "Can I extend my stay?", "answer": "Tourist visa cannot be extended."},
+        {"question": "What if visa rejected?", "answer": "You can reapply after addressing rejection reasons."}
+      ]
+    },
+    {"slug": "france", "name": "France", "flag": "🇫🇷", "processingTime": "4-8 weeks", "visaFee": "€80", "validity": "90 days in 180 days", "successRate": "92%+ with complete documentation", "overview": "France's Schengen visa", "visaCategories": [], "sections": [], "faqs": []},
+    {"slug": "germany", "name": "Germany", "flag": "🇩🇪", "processingTime": "2-6 weeks", "visaFee": "€75", "validity": "90 days in 180 days", "successRate": "94%+", "overview": "Germany's Schengen visa", "visaCategories": [], "sections": [], "faqs": []},
+    {"slug": "uk", "name": "United Kingdom", "flag": "🇬🇧", "processingTime": "4-6 weeks", "visaFee": "£100", "validity": "6 months", "successRate": "90%+", "overview": "UK visa for Indians", "visaCategories": [], "sections": [], "faqs": []},
+    {"slug": "usa", "name": "United States", "flag": "🇺🇸", "processingTime": "8-12 weeks", "visaFee": "$160", "validity": "10 years", "successRate": "85%+", "overview": "USA visa", "visaCategories": [], "sections": [], "faqs": []},
+    {"slug": "canada", "name": "Canada", "flag": "🇨🇦", "processingTime": "4-8 weeks", "visaFee": "CAD $100", "validity": "5 years", "successRate": "88%+", "overview": "Canada visa", "visaCategories": [], "sections": [], "faqs": []},
+    {"slug": "singapore", "name": "Singapore", "flag": "🇸🇬", "processingTime": "3-7 days", "visaFee": "₹2,000", "validity": "30 days", "successRate": "95%+", "overview": "Singapore visa", "visaCategories": [], "sections": [], "faqs": []},
+    {"slug": "japan", "name": "Japan", "flag": "🇯🇵", "processingTime": "2-3 weeks", "visaFee": "¥0", "validity": "90 days", "successRate": "92%+", "overview": "Japan visa", "visaCategories": [], "sections": [], "faqs": []}
+  ]
+};
+
+        // Booking modal data and functions
+        const services = [
+            {
+                icon: "🛂",
+                title: "Visa Appointment",
+                description: "Get your visa appointment scheduled quickly",
+                key: "appointment",
+                basePrice: 50,
+                requiresFlightHotel: false,
+                requiresVisa: true
+            },
+            {
+                icon: "📝",
+                title: "Visa Form Filling",
+                description: "Expert form filling assistance",
+                key: "form-filling",
+                basePrice: 30,
+                requiresFlightHotel: false,
+                requiresVisa: true
+            },
+            {
+                icon: "✈️",
+                title: "Flight Booking",
+                description: "Embassy-accepted flight proofs",
+                key: "flight-booking",
+                basePrice: 80,
+                requiresFlightHotel: true,
+                requiresVisa: false
+            },
+            {
+                icon: "🏨",
+                title: "Hotel Booking",
+                description: "Hotel confirmations for visa",
+                key: "hotel-booking",
+                basePrice: 60,
+                requiresFlightHotel: true,
+                requiresVisa: false
+            },
+            {
+                icon: "🛡️",
+                title: "Travel Insurance",
+                description: "Comprehensive travel insurance",
+                key: "travel-insurance",
+                basePrice: 70,
+                requiresFlightHotel: false,
+                requiresVisa: false
+            },
+            {
+                icon: "✨",
+                title: "Complete Package",
+                description: "Everything you need bundled together",
+                key: "complete-package",
+                basePrice: 250,
+                isPackage: true,
+                requiresFlightHotel: true,
+                requiresVisa: true
+            }
+        ];
+
+        const countries = [
+            { name: 'Schengen Visa', flag: '🇪🇺', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: true },
+            { name: 'United States', flag: '🇺🇸', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: false },
+            { name: 'United Kingdom', flag: '🇬🇧', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: false },
+            { name: 'Canada', flag: '🇨🇦', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: false },
+            { name: 'Australia', flag: '🇦🇺', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: false },
+            { name: 'New Zealand', flag: '🇳🇿', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: false },
+            { name: 'Japan', flag: '🇯🇵', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: false },
+            { name: 'Singapore', flag: '🇸🇬', visaTypes: 'Tourist, Business, Student, Work, Family', isSchengen: false },
+        ];
+
+        const schengenCountries = [
+            { name: 'Austria', flag: '🇦🇹' },
+            { name: 'Belgium', flag: '🇧🇪' },
+            { name: 'Croatia', flag: '🇭🇷' },
+            { name: 'Cyprus', flag: '🇨🇾' },
+            { name: 'Czech Republic', flag: '🇨🇿' },
+            { name: 'Denmark', flag: '🇩🇰' },
+            { name: 'Estonia', flag: '🇪🇪' },
+            { name: 'Finland', flag: '🇫🇮' },
+            { name: 'France', flag: '🇫🇷' },
+            { name: 'Germany', flag: '🇩🇪' },
+            { name: 'Greece', flag: '🇬🇷' },
+            { name: 'Hungary', flag: '🇭🇺' },
+            { name: 'Iceland', flag: '🇮🇸' },
+            { name: 'Italy', flag: '🇮🇹' },
+            { name: 'Latvia', flag: '🇱🇻' },
+            { name: 'Liechtenstein', flag: '🇱🇮' },
+            { name: 'Lithuania', flag: '🇱🇹' },
+            { name: 'Luxembourg', flag: '🇱🇺' },
+            { name: 'Malta', flag: '🇲🇹' },
+            { name: 'Netherlands', flag: '🇳🇱' },
+            { name: 'Norway', flag: '🇳🇴' },
+            { name: 'Poland', flag: '🇵🇱' },
+            { name: 'Portugal', flag: '🇵🇹' },
+            { name: 'Slovakia', flag: '🇸🇰' },
+            { name: 'Slovenia', flag: '🇸🇮' },
+            { name: 'Spain', flag: '🇪🇸' },
+            { name: 'Sweden', flag: '🇸🇪' },
+            { name: 'Switzerland', flag: '🇨🇭' }
+        ];
+
+        const nationalities = [
+            'Indian', 'American', 'British', 'Canadian', 'Australian', 'German', 'French', 'Italian',
+            'Spanish', 'Japanese', 'Chinese', 'Brazilian', 'Mexican', 'South African', 'Pakistani',
+            'Bangladeshi', 'Nigerian', 'Egyptian', 'Russian', 'Ukrainian', 'Polish', 'Dutch',
+            'Belgian', 'Swiss', 'Austrian', 'Swedish', 'Norwegian', 'Danish', 'Finnish',
+            'Portuguese', 'Greek', 'Turkish', 'South Korean', 'Thai', 'Vietnamese', 'Indonesian',
+            'Malaysian', 'Philippine', 'Singapore', 'New Zealand'
+        ];
+
+        const visaTypes = ['Tourist', 'Business', 'Student', 'Work', 'Family', 'Medical', 'Transit'];
+        const employmentStatus = ['Employed', 'Self-Employed', 'Student', 'Homemaker', 'Retired', 'Unemployed'];
+
+        let visaData = visaDataJSON;
+        let currentCountries = visaData.countries;
+        let currentAlphabet = null;
+
+        let bookingState = {
+            currentStep: 1,
+            selectedServices: [],
+            travelers: { adults: 1, children: 0, infants: 0 },
+            destinationCountry: '',
+            isSchengen: false,
+            selectedSchengenCountries: [],
+            countryStays: [],
+            travelerDetails: [],
+            flightDetails: {},
+            hotelDetails: {},
+            insuranceDetails: {},
+            specialNotes: '',
+            visaDetails: {},
+            totalCost: 0,
+            requiresFlightHotel: false,
+            requiresVisa: false
+        };
+
+        function generateCountries() {
+            const countriesGrid = document.getElementById('countriesGrid');
+            countries.forEach((country, index) => {
+                const card = document.createElement('div');
+                card.className = 'country-card';
+                card.style.transitionDelay = (index * 0.05) + 's';
+                card.innerHTML = `
+                    <div class="country-flag">${country.flag}</div>
+                    <div class="country-name">${country.name}</div>
+                    <div class="country-types">${country.visaTypes}</div>
+                    <button class="learn-more-btn" onclick="openModal('${country.name}', '${country.flag}', '${country.visaTypes}')">Learn More</button>
+                `;
+                countriesGrid.appendChild(card);
+            });
+        }
+
+        function openModal(name, flag, visaTypes) {
+            document.getElementById('modalTitle').textContent = name + ' Visa Services';
+            document.getElementById('modalFlag').textContent = flag;
+            document.getElementById('modalVisaTypes').textContent = visaTypes;
+            document.getElementById('countryModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('countryModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openBookingModal(event) {
+            event.preventDefault();
+            bookingState = {
+                currentStep: 1,
+                selectedServices: [],
+                travelers: { adults: 1, children: 0, infants: 0 },
+                destinationCountry: '',
+                isSchengen: false,
+                selectedSchengenCountries: [],
+                countryStays: [],
+                travelerDetails: [],
+                flightDetails: {},
+                hotelDetails: {},
+                insuranceDetails: {},
+                specialNotes: '',
+                visaDetails: {},
+                totalCost: 0,
+                requiresFlightHotel: false,
+                requiresVisa: false
+            };
+            document.getElementById('bookingModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            renderBookingStep();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function renderBookingStep() {
+            const content = document.getElementById('bookingFormContent');
+            const step = bookingState.currentStep;
+
+            document.querySelectorAll('.booking-step').forEach(stepEl => {
+                const stepNum = parseInt(stepEl.dataset.step);
+                stepEl.classList.remove('active', 'completed');
+                if (stepNum === step) {
+                    stepEl.classList.add('active');
+                } else if (stepNum < step) {
+                    stepEl.classList.add('completed');
+                }
+            });
+
+            const prevBtn = document.querySelector('.btn-prev');
+            const nextBtn = document.querySelector('.btn-next');
+            prevBtn.style.display = step > 1 ? 'block' : 'none';
+
+            if (step === 5) {
+                nextBtn.textContent = 'Submit Booking';
+                nextBtn.className = 'btn-nav btn-submit';
+            } else {
+                nextBtn.textContent = 'Next';
+                nextBtn.className = 'btn-nav btn-next';
+            }
+
+            if (step === 1) {
+                const isPackageSelected = bookingState.selectedServices.some(idx => services[idx].isPackage);
+                content.innerHTML = `
+                    <h3 style="margin-bottom: 20px;">Select Your Services</h3>
+                    <div class="service-selection-grid">
+                        ${services.map((service, i) => {
+                            const isSelected = bookingState.selectedServices.includes(i);
+                            const isDisabled = isPackageSelected && !service.isPackage && !isSelected;
+                            return `
+                                <div class="service-option ${isSelected ? 'selected' : ''} ${isDisabled ? 'disabled' : ''}" 
+                                     onclick="${isDisabled ? '' : `toggleService(${i})`}" style="${isDisabled ? 'opacity: 0.5; cursor: not-allowed;' : ''}">
+                                    <div class="icon">${service.icon}</div>
+                                    <div class="title">${service.title}</div>
+                                    <div style="margin-top: 10px; font-weight: 600; color: var(--primary-color);">$${service.basePrice}</div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div style="text-align: center; margin-top: 20px; padding: 12px; background: var(--bg-light); border-radius: 8px; font-weight: 600; color: var(--primary-color);">
+                        ${bookingState.selectedServices.length} service${bookingState.selectedServices.length !== 1 ? 's' : ''} selected
+                    </div>
+                `;
+            } else if (step === 2) {
+                content.innerHTML = `
+                    <h3 style="margin-bottom: 20px;">Number of Travelers</h3>
+                    <div class="counter-group">
+                        <div>
+                            <div style="font-weight: 600;">Adults</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Age 18+</div>
+                        </div>
+                        <div class="counter-controls">
+                            <button class="counter-btn" onclick="updateTravelerCount('adults', -1)">-</button>
+                            <span class="counter-value">${bookingState.travelers.adults}</span>
+                            <button class="counter-btn" onclick="updateTravelerCount('adults', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="counter-group">
+                        <div>
+                            <div style="font-weight: 600;">Children</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Age 2-17</div>
+                        </div>
+                        <div class="counter-controls">
+                            <button class="counter-btn" onclick="updateTravelerCount('children', -1)">-</button>
+                            <span class="counter-value">${bookingState.travelers.children}</span>
+                            <button class="counter-btn" onclick="updateTravelerCount('children', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="counter-group">
+                        <div>
+                            <div style="font-weight: 600;">Infants</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Under 2</div>
+                        </div>
+                        <div class="counter-controls">
+                            <button class="counter-btn" onclick="updateTravelerCount('infants', -1)">-</button>
+                            <span class="counter-value">${bookingState.travelers.infants}</span>
+                            <button class="counter-btn" onclick="updateTravelerCount('infants', 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            } else if (step === 3) {
+                updateServiceRequirements();
+                
+                // ALWAYS show country dropdown in step 3
+                let html = `
+                    <h3 style="margin-bottom: 20px;">Select Destination Country</h3>
+                    <div class="form-field required">
+                        <label>Choose Your Destination</label>
+                        <select onchange="handleDestinationChange(this.value)">
+                            <option value="">-- Select Country --</option>
+                            ${countries.map((c, i) => `<option value="${i}" ${bookingState.destinationCountry === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+
+                if (bookingState.isSchengen) {
+                    html += `
+                        <div class="section-divider">
+                            <h4>🌍 Select Schengen Countries to Visit</h4>
+                            <p style="margin-bottom: 15px; color: var(--text-light); font-size: 0.95rem;">Click to select countries you'll visit</p>
+                            <div class="country-selector">
+                                ${schengenCountries.map(country => `
+                                    <div class="country-item ${bookingState.selectedSchengenCountries.includes(country.name) ? 'selected' : ''}" 
+                                         onclick="toggleSchengenCountry('${country.name}')">
+                                        <div class="flag">${country.flag}</div>
+                                        <div class="name">${country.name}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            ${bookingState.selectedSchengenCountries.length > 0 ? `
+                                <div style="margin-top: 20px; padding: 15px; background: rgba(37, 99, 235, 0.1); border-radius: 8px;">
+                                    <strong style="color: var(--primary-color);">Selected (${bookingState.selectedSchengenCountries.length}):</strong>
+                                    <p style="margin-top: 8px;">${bookingState.selectedSchengenCountries.join(', ')}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+
+                    if (bookingState.selectedSchengenCountries.length > 0) {
+                        html += `
+                            <div class="section-divider">
+                                <h4>🏢 Stay Duration for Each Country</h4>
+                                <p style="margin-bottom: 15px; color: var(--text-light); font-size: 0.9rem;">
+                                    Please specify your stay duration for each country.
+                                </p>
+                        `;
+
+                        bookingState.selectedSchengenCountries.forEach((country, idx) => {
+                            const stay = bookingState.countryStays[idx] || { country, nights: 1 };
+                            html += `
+                                <div class="country-stay">
+                                    <label style="font-weight: 600; margin-bottom: 10px; display: block;">${country}</label>
+                                    <div class="form-field required">
+                                        <label>Number of Nights</label>
+                                        <input type="number" min="1" max="90" value="${stay.nights || 1}" 
+                                               onchange="updateCountryStay(${idx}, this.value)">
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        html += '</div>';
+                    }
+                }
+
+                content.innerHTML = html;
+            } else if (step === 4) {
+                const { adults, children, infants } = bookingState.travelers;
+                const totalTravelers = adults + children + infants;
+
+                const requiresVisa = bookingState.requiresVisa;
+                
+                // Check which specific services are selected
+                const requiresFlight = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'flight-booking' || services[idx].key === 'complete-package'
+                );
+                const requiresHotel = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'hotel-booking' || services[idx].key === 'complete-package'
+                );
+                const requiresInsurance = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'travel-insurance'
+                );
+
+                if (bookingState.travelerDetails.length === 0) {
+                    bookingState.travelerDetails = Array(totalTravelers).fill(null).map(() => ({}));
+                }
+
+                let html = '<h3 style="margin-bottom: 20px;">Complete Your Details</h3><div style="max-height: 600px; overflow-y: auto; padding: 5px;">';
+
+                html += '<div class="section-divider"><h4>👥 Traveler Information</h4>';
+                let currentIndex = 0;
+
+                for (let i = 0; i < adults; i++) {
+                    const traveler = bookingState.travelerDetails[currentIndex] || {};
+                    html += `
+                        <div class="traveler-section">
+                            <div class="traveler-header">Adult ${i + 1}</div>
+                            <div class="two-column">
+                                <div class="form-field required">
+                                    <label>Full Name</label>
+                                    <input type="text" value="${traveler.name || ''}" placeholder="Enter full name" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'name', this.value)">
+                                </div>
+                                <div class="form-field required">
+                                    <label>Email</label>
+                                    <input type="email" value="${traveler.email || ''}" placeholder="Email address" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'email', this.value)">
+                                </div>
+                            </div>
+                            <div class="two-column">
+                                <div class="form-field required">
+                                    <label>Passport Number</label>
+                                    <input type="text" value="${traveler.passport || ''}" placeholder="Passport number" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'passport', this.value)">
+                                </div>
+                                <div class="form-field required">
+                                    <label>Phone Number</label>
+                                    <input type="tel" value="${traveler.phone || ''}" placeholder="Phone number" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'phone', this.value)">
+                                </div>
+                            </div>
+                            ${requiresVisa ? `
+                                <div class="two-column">
+                                    <div class="form-field required">
+                                        <label>Nationality</label>
+                                        <select onchange="updateTravelerDetail(${currentIndex}, 'nationality', this.value)">
+                                            <option value="">Select Nationality</option>
+                                            ${nationalities.map(n => `<option value="${n}" ${traveler.nationality === n ? 'selected' : ''}>${n}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="form-field required">
+                                        <label>Employment Status</label>
+                                        <select onchange="updateTravelerDetail(${currentIndex}, 'employment', this.value)">
+                                            <option value="">Select Status</option>
+                                            ${employmentStatus.map(e => `<option value="${e}" ${traveler.employment === e ? 'selected' : ''}>${e}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="two-column">
+                                    <div class="form-field">
+                                        <label>Company Name</label>
+                                        <input type="text" value="${traveler.company || ''}" placeholder="Company name" 
+                                               onchange="updateTravelerDetail(${currentIndex}, 'company', this.value)">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Designation</label>
+                                        <input type="text" value="${traveler.designation || ''}" placeholder="Job title" 
+                                               onchange="updateTravelerDetail(${currentIndex}, 'designation', this.value)">
+                                    </div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    currentIndex++;
+                }
+
+                for (let i = 0; i < children; i++) {
+                    const traveler = bookingState.travelerDetails[currentIndex] || {};
+                    html += `
+                        <div class="traveler-section">
+                            <div class="traveler-header">Child ${i + 1}</div>
+                            <div class="two-column">
+                                <div class="form-field required">
+                                    <label>Full Name</label>
+                                    <input type="text" value="${traveler.name || ''}" placeholder="Enter full name" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'name', this.value)">
+                                </div>
+                                <div class="form-field required">
+                                    <label>Age</label>
+                                    <input type="number" min="2" max="17" value="${traveler.age || ''}" placeholder="Age" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'age', this.value)">
+                                </div>
+                            </div>
+                            <div class="form-field required">
+                                <label>Passport Number</label>
+                                <input type="text" value="${traveler.passport || ''}" placeholder="Passport number" 
+                                       onchange="updateTravelerDetail(${currentIndex}, 'passport', this.value)">
+                            </div>
+                            ${requiresVisa ? `
+                                <div class="form-field required">
+                                    <label>Nationality</label>
+                                    <select onchange="updateTravelerDetail(${currentIndex}, 'nationality', this.value)">
+                                        <option value="">Select Nationality</option>
+                                        ${nationalities.map(n => `<option value="${n}" ${traveler.nationality === n ? 'selected' : ''}>${n}</option>`).join('')}
+                                    </select>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    currentIndex++;
+                }
+
+                for (let i = 0; i < infants; i++) {
+                    const traveler = bookingState.travelerDetails[currentIndex] || {};
+                    html += `
+                        <div class="traveler-section">
+                            <div class="traveler-header">Infant ${i + 1}</div>
+                            <div class="two-column">
+                                <div class="form-field required">
+                                    <label>Full Name</label>
+                                    <input type="text" value="${traveler.name || ''}" placeholder="Enter full name" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'name', this.value)">
+                                </div>
+                                <div class="form-field required">
+                                    <label>Date of Birth</label>
+                                    <input type="date" value="${traveler.dob || ''}" 
+                                           onchange="updateTravelerDetail(${currentIndex}, 'dob', this.value)">
+                                </div>
+                            </div>
+                            ${requiresVisa ? `
+                                <div class="form-field required">
+                                    <label>Nationality</label>
+                                    <select onchange="updateTravelerDetail(${currentIndex}, 'nationality', this.value)">
+                                        <option value="">Select Nationality</option>
+                                        ${nationalities.map(n => `<option value="${n}" ${traveler.nationality === n ? 'selected' : ''}>${n}</option>`).join('')}
+                                    </select>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                    currentIndex++;
+                }
+
+                html += '</div>';
+
+                // Flight Details Section - Only show if flight service is selected
+                if (requiresFlight) {
+                    const flight = bookingState.flightDetails || {};
+                    const isMultiCountry = bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 1;
+
+                    html += `
+                        <div class="section-divider">
+                            <h4>✈️ Flight Details</h4>
+                            ${isMultiCountry ? `
+                                <p style="margin-bottom: 15px; padding: 12px; background: rgba(37, 99, 235, 0.1); border-radius: 8px; font-size: 0.9rem;">
+                                    <strong>Multi-Country Itinerary:</strong> We'll arrange flights between ${bookingState.selectedSchengenCountries.length} countries based on your stay durations.
+                                </p>
+                            ` : ''}
+                            <div class="traveler-section">
+                                <div class="two-column">
+                                    <div class="form-field required">
+                                        <label>Departure City</label>
+                                        <input type="text" value="${flight.departureCity || ''}" placeholder="e.g., New Delhi" 
+                                               onchange="updateFlightDetail('departureCity', this.value)">
+                                    </div>
+                                    <div class="form-field required">
+                                        <label>${isMultiCountry ? 'First Arrival City' : 'Arrival City'}</label>
+                                        <input type="text" value="${flight.arrivalCity || ''}" placeholder="${isMultiCountry ? 'First country you arrive in' : 'e.g., Paris'}" 
+                                               onchange="updateFlightDetail('arrivalCity', this.value)">
+                                    </div>
+                                </div>
+                                <div class="two-column">
+                                    <div class="form-field required">
+                                        <label>Departure Date</label>
+                                        <input type="date" value="${flight.departureDate || ''}" 
+                                               onchange="updateFlightDetail('departureDate', this.value)">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Return Date</label>
+                                        <input type="date" value="${flight.returnDate || ''}" 
+                                               onchange="updateFlightDetail('returnDate', this.value)">
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label>Airline Preference</label>
+                                    <input type="text" value="${flight.airline || ''}" placeholder="e.g., Air France" 
+                                           onchange="updateFlightDetail('airline', this.value)">
+                                </div>
+                            </div>
+                    `;
+
+                    // Add flight legs for multi-country itinerary
+                    if (isMultiCountry && bookingState.selectedSchengenCountries.length > 1) {
+                        html += `
+                            <div class="section-divider">
+                                <h4>🛫 Multi-Country Flight Itinerary</h4>
+                                <p style="margin-bottom: 15px; color: var(--text-light); font-size: 0.9rem;">
+                                    Specify your flight details between countries.
+                                </p>
+                        `;
+
+                        for (let i = 0; i < bookingState.selectedSchengenCountries.length - 1; i++) {
+                            const fromCountry = bookingState.selectedSchengenCountries[i];
+                            const toCountry = bookingState.selectedSchengenCountries[i + 1];
+                            const legKey = `leg_${i}`;
+                            const leg = bookingState.flightDetails[legKey] || {};
+                            
+                            html += `
+                                <div class="flight-leg-section">
+                                    <h5 style="margin-bottom: 15px;">Flight Leg ${i + 1}: ${fromCountry} to ${toCountry}</h5>
+                                    <div class="two-column">
+                                        <div class="form-field required">
+                                            <label>Departure City in ${fromCountry}</label>
+                                            <input type="text" value="${leg.departureCity || ''}" placeholder="e.g., Paris" 
+                                                   onchange="updateFlightLegDetail(${i}, 'departureCity', this.value)">
+                                        </div>
+                                        <div class="form-field required">
+                                            <label>Arrival City in ${toCountry}</label>
+                                            <input type="text" value="${leg.arrivalCity || ''}" placeholder="e.g., Berlin" 
+                                                   onchange="updateFlightLegDetail(${i}, 'arrivalCity', this.value)">
+                                        </div>
+                                    </div>
+                                    <div class="form-field required">
+                                        <label>Travel Date</label>
+                                        <input type="date" value="${leg.date || ''}" 
+                                               onchange="updateFlightLegDetail(${i}, 'date', this.value)">
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Preferred Transport</label>
+                                        <select onchange="updateFlightLegDetail(${i}, 'transport', this.value)">
+                                            <option value="">Select Transport</option>
+                                            <option value="flight" ${leg.transport === 'flight' ? 'selected' : ''}>Flight</option>
+                                            <option value="train" ${leg.transport === 'train' ? 'selected' : ''}>Train</option>
+                                            <option value="bus" ${leg.transport === 'bus' ? 'selected' : ''}>Bus</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        html += '</div>';
+                    }
+
+                    html += '</div>';
+                }
+
+                // Hotel Details Section - Only show if hotel service is selected
+                if (requiresHotel) {
+                    const hotel = bookingState.hotelDetails || {};
+                    const isMultiCountry = bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 1;
+
+                    // Hotel sections for each country
+                    html += `
+                        <div class="section-divider">
+                            <h4>🏨 Hotel Details</h4>
+                            ${isMultiCountry ? `
+                                <p style="margin-bottom: 15px; padding: 12px; background: rgba(37, 99, 235, 0.1); border-radius: 8px; font-size: 0.9rem;">
+                                    <strong>Multi-Country Stay:</strong> We'll book hotels in ${bookingState.selectedSchengenCountries.length} countries based on your specified durations.
+                                </p>
+                            ` : ''}
+                    `;
+
+                    // Single country hotel
+                    if (!isMultiCountry) {
+                        html += `
+                            <div class="traveler-section">
+                                <div class="two-column">
+                                    <div class="form-field required">
+                                        <label>City</label>
+                                        <input type="text" value="${hotel.city || ''}" placeholder="e.g., Paris" 
+                                               onchange="updateHotelDetail('city', this.value)">
+                                    </div>
+                                    <div class="form-field required">
+                                        <label>Hotel Preference</label>
+                                        <input type="text" value="${hotel.name || ''}" placeholder="Hotel name or type (e.g., Budget, Luxury)" 
+                                               onchange="updateHotelDetail('name', this.value)">
+                                    </div>
+                                </div>
+                                <div class="two-column">
+                                    <div class="form-field required">
+                                        <label>Check-in Date</label>
+                                        <input type="date" value="${hotel.checkIn || ''}" 
+                                               onchange="updateHotelDetail('checkIn', this.value)">
+                                    </div>
+                                    <div class="form-field required">
+                                        <label>Check-out Date</label>
+                                        <input type="date" value="${hotel.checkOut || ''}" 
+                                               onchange="updateHotelDetail('checkOut', this.value)">
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label>Number of Rooms</label>
+                                    <input type="number" min="1" value="${hotel.rooms || 1}" 
+                                           onchange="updateHotelDetail('rooms', this.value)">
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        // Multiple country hotels
+                        bookingState.selectedSchengenCountries.forEach((country, idx) => {
+                            const stay = bookingState.countryStays[idx] || { country, nights: 1 };
+                            const hotelKey = `hotel_${idx}`;
+                            const countryHotel = bookingState.hotelDetails[hotelKey] || {};
+                            
+                            html += `
+                                <div class="country-hotel-section">
+                                    <h5 style="margin-bottom: 15px;">Hotel in ${country} (${stay.nights} night${stay.nights !== 1 ? 's' : ''})</h5>
+                                    <div class="two-column">
+                                        <div class="form-field required">
+                                            <label>City in ${country}</label>
+                                            <input type="text" value="${countryHotel.city || ''}" placeholder="e.g., Paris" 
+                                                   onchange="updateCountryHotelDetail(${idx}, 'city', this.value)">
+                                        </div>
+                                        <div class="form-field required">
+                                            <label>Hotel Preference</label>
+                                            <input type="text" value="${countryHotel.name || ''}" placeholder="Hotel name or type" 
+                                                   onchange="updateCountryHotelDetail(${idx}, 'name', this.value)">
+                                        </div>
+                                    </div>
+                                    <div class="two-column">
+                                        <div class="form-field">
+                                            <label>Accommodation Type</label>
+                                            <select onchange="updateCountryHotelDetail(${idx}, 'accommodationType', this.value)">
+                                                <option value="">Select Type</option>
+                                                <option value="hotel" ${countryHotel.accommodationType === 'hotel' ? 'selected' : ''}>Hotel</option>
+                                                <option value="apartment" ${countryHotel.accommodationType === 'apartment' ? 'selected' : ''}>Apartment</option>
+                                                <option value="hostel" ${countryHotel.accommodationType === 'hostel' ? 'selected' : ''}>Hostel</option>
+                                                <option value="friends" ${countryHotel.accommodationType === 'friends' ? 'selected' : ''}>Staying with Friends</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-field">
+                                            <label>Number of Rooms</label>
+                                            <input type="number" min="1" value="${countryHotel.rooms || 1}" 
+                                                   onchange="updateCountryHotelDetail(${idx}, 'rooms', this.value)">
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    }
+
+                    html += '</div>';
+                }
+
+                // Travel Insurance Section - Only show if insurance service is selected
+                if (requiresInsurance) {
+                    const insurance = bookingState.insuranceDetails || {};
+                    
+                    html += `
+                        <div class="section-divider">
+                            <h4>🛡️ Travel Insurance Details</h4>
+                            <div class="insurance-section">
+                                <div class="two-column">
+                                    <div class="form-field required">
+                                        <label>Insurance Type</label>
+                                        <select onchange="updateInsuranceDetail('type', this.value)">
+                                            <option value="">Select Insurance Type</option>
+                                            <option value="single-trip" ${insurance.type === 'single-trip' ? 'selected' : ''}>Single Trip</option>
+                                            <option value="annual-multi" ${insurance.type === 'annual-multi' ? 'selected' : ''}>Annual Multi-Trip</option>
+                                            <option value="schengen" ${insurance.type === 'schengen' ? 'selected' : ''}>Schengen Specific</option>
+                                            <option value="comprehensive" ${insurance.type === 'comprehensive' ? 'selected' : ''}>Comprehensive</option>
+                                            <option value="basic" ${insurance.type === 'basic' ? 'selected' : ''}>Basic Coverage</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field required">
+                                        <label>Coverage Amount</label>
+                                        <select onchange="updateInsuranceDetail('coverage', this.value)">
+                                            <option value="">Select Coverage</option>
+                                            <option value="50000" ${insurance.coverage === '50000' ? 'selected' : ''}>$50,000</option>
+                                            <option value="100000" ${insurance.coverage === '100000' ? 'selected' : ''}>$100,000</option>
+                                            <option value="250000" ${insurance.coverage === '250000' ? 'selected' : ''}>$250,000</option>
+                                            <option value="500000" ${insurance.coverage === '500000' ? 'selected' : ''}>$500,000</option>
+                                            <option value="1000000" ${insurance.coverage === '1000000' ? 'selected' : ''}>$1,000,000</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="two-column">
+                                    <div class="form-field required">
+                                        <label>Policy Start Date</label>
+                                        <input type="date" value="${insurance.startDate || ''}" 
+                                               onchange="updateInsuranceDetail('startDate', this.value)">
+                                    </div>
+                                    <div class="form-field required">
+                                        <label>Policy End Date</label>
+                                        <input type="date" value="${insurance.endDate || ''}" 
+                                               onchange="updateInsuranceDetail('endDate', this.value)">
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label>Any Pre-existing Medical Conditions?</label>
+                                    <select onchange="updateInsuranceDetail('medicalConditions', this.value)">
+                                        <option value="">Select Option</option>
+                                        <option value="no" ${insurance.medicalConditions === 'no' ? 'selected' : ''}>No</option>
+                                        <option value="yes" ${insurance.medicalConditions === 'yes' ? 'selected' : ''}>Yes</option>
+                                    </select>
+                                </div>
+                                <div class="form-field">
+                                    <label>Special Requirements</label>
+                                    <textarea placeholder="Any specific insurance requirements (sports coverage, high-risk activities, etc.)..." 
+                                              onchange="updateInsuranceDetail('specialRequirements', this.value)">${insurance.specialRequirements || ''}</textarea>
+                                </div>
+                                <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                    <h5 style="color: #10b981; margin-bottom: 10px;">Coverage Includes:</h5>
+                                    <ul style="color: var(--text-light); font-size: 0.9rem; padding-left: 20px;">
+                                        <li>Medical emergency and hospitalization</li>
+                                        <li>Trip cancellation and interruption</li>
+                                        <li>Lost baggage and personal effects</li>
+                                        <li>Emergency evacuation</li>
+                                        <li>24/7 emergency assistance</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Special Notes Section - Always show
+                html += `
+                    <div class="section-divider">
+                        <h4>📝 Special Notes & Requirements</h4>
+                        <div class="special-notes-section">
+                            <div class="form-field">
+                                <label>Additional Instructions or Special Requirements</label>
+                                <textarea placeholder="Any special requirements, preferences, or additional instructions for your booking..." 
+                                          onchange="updateSpecialNotes(this.value)" style="min-height: 100px;">${bookingState.specialNotes || ''}</textarea>
+                            </div>
+                            <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 10px;">
+                                Please include any special requests, dietary requirements, accessibility needs, or other important information we should know.
+                            </p>
+                        </div>
+                    </div>
+                `;
+
+                html += '</div>';
+                content.innerHTML = html;
+            } else if (step === 5) {
+                let totalCost = 0;
+                bookingState.selectedServices.forEach(idx => {
+                    totalCost += services[idx].basePrice;
+                });
+                
+                // Add additional costs for multi-country arrangements (only if both flight and hotel are selected)
+                const requiresFlight = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'flight-booking' || services[idx].key === 'complete-package'
+                );
+                const requiresHotel = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'hotel-booking' || services[idx].key === 'complete-package'
+                );
+                
+                if (requiresFlight && requiresHotel && bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 1) {
+                    totalCost += (bookingState.selectedSchengenCountries.length - 1) * 40; // $40 per additional country
+                }
+                
+                bookingState.totalCost = totalCost;
+
+                const selectedServicesList = bookingState.selectedServices.map(idx => services[idx].title).join(', ');
+                const totalTravelers = bookingState.travelers.adults + bookingState.travelers.children + bookingState.travelers.infants;
+
+                let reviewHtml = `
+                    <h3 style="margin-bottom: 20px;">Review Your Booking</h3>
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 15px;">Selected Services</h4>
+                        <p style="font-weight: 600; color: var(--primary-color);">${selectedServicesList}</p>
+                    </div>
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 15px;">Destination</h4>
+                        <p><strong>${bookingState.destinationCountry}</strong></p>
+                        ${bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 0 ? `
+                            <p style="margin-top: 10px;"><strong>Countries to Visit:</strong> ${bookingState.selectedSchengenCountries.length} countries</p>
+                            <p style="margin-top: 10px;"><strong>Selected Countries:</strong> ${bookingState.selectedSchengenCountries.join(', ')}</p>
+                            <div style="margin-top: 15px; padding: 15px; background: rgba(37, 99, 235, 0.05); border-radius: 8px;">
+                                <strong style="color: var(--primary-color);">Stay Breakdown:</strong>
+                                ${bookingState.countryStays.map(stay => `
+                                    <p style="margin: 8px 0 0 10px;">• ${stay.country}: ${stay.nights} night(s)</p>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 15px;">Travelers</h4>
+                        <p>Total: ${totalTravelers} | Adults: ${bookingState.travelers.adults} | Children: ${bookingState.travelers.children} | Infants: ${bookingState.travelers.infants}</p>
+                    </div>
+                `;
+
+                // Flight Details Review - Only show if flight service is selected
+                if (requiresFlight) {
+                    const flight = bookingState.flightDetails || {};
+                    const isMultiCountry = bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 1;
+                    
+                    reviewHtml += `
+                        <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 15px;">Flight Details</h4>
+                            <p><strong>Flight:</strong> ${flight.departureCity || 'N/A'} → ${flight.arrivalCity || 'N/A'}</p>
+                            <p><strong>Dates:</strong> ${flight.departureDate || 'N/A'} to ${flight.returnDate || 'N/A'}</p>
+                    `;
+
+                    if (isMultiCountry) {
+                        reviewHtml += `
+                            <div style="margin-top: 10px;">
+                                <strong style="color: var(--primary-color);">Multi-Country Flight Itinerary:</strong>
+                                ${bookingState.selectedSchengenCountries.map((country, idx) => {
+                                    if (idx === 0) return `<p style="margin: 5px 0 0 10px;">• Start in ${country}</p>`;
+                                    const legKey = `leg_${idx-1}`;
+                                    const leg = bookingState.flightDetails[legKey] || {};
+                                    return `<p style="margin: 5px 0 0 10px;">• ${bookingState.selectedSchengenCountries[idx-1]} → ${country}: ${leg.departureCity || 'N/A'} to ${leg.arrivalCity || 'N/A'}</p>`;
+                                }).join('')}
+                            </div>
+                        `;
+                    }
+
+                    reviewHtml += `</div>`;
+                }
+
+                // Hotel Details Review - Only show if hotel service is selected
+                if (requiresHotel) {
+                    const hotel = bookingState.hotelDetails || {};
+                    const isMultiCountry = bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 1;
+                    
+                    reviewHtml += `
+                        <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 15px;">Hotel Details</h4>
+                    `;
+
+                    if (isMultiCountry) {
+                        reviewHtml += `
+                            <div style="margin-top: 10px;">
+                                <strong style="color: var(--primary-color);">Hotel Arrangements:</strong>
+                                ${bookingState.selectedSchengenCountries.map((country, idx) => {
+                                    const hotelKey = `hotel_${idx}`;
+                                    const countryHotel = bookingState.hotelDetails[hotelKey] || {};
+                                    return `<p style="margin: 5px 0 0 10px;">• ${country}: ${countryHotel.name || 'N/A'} in ${countryHotel.city || 'N/A'}</p>`;
+                                }).join('')}
+                            </div>
+                        `;
+                    } else {
+                        reviewHtml += `<p><strong>Hotel:</strong> ${hotel.name || 'N/A'} in ${hotel.city || 'N/A'}</p>`;
+                    }
+
+                    reviewHtml += `</div>`;
+                }
+
+                // Travel Insurance Review - Only show if insurance service is selected
+                const requiresInsurance = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'travel-insurance'
+                );
+
+                if (requiresInsurance) {
+                    const insurance = bookingState.insuranceDetails || {};
+                    reviewHtml += `
+                        <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 15px;">Travel Insurance</h4>
+                            <p><strong>Type:</strong> ${insurance.type ? insurance.type.replace('-', ' ').toUpperCase() : 'N/A'}</p>
+                            <p><strong>Coverage:</strong> $${insurance.coverage ? parseInt(insurance.coverage).toLocaleString() : 'N/A'}</p>
+                            <p><strong>Duration:</strong> ${insurance.startDate || 'N/A'} to ${insurance.endDate || 'N/A'}</p>
+                            ${insurance.medicalConditions ? `<p><strong>Medical Conditions:</strong> ${insurance.medicalConditions === 'yes' ? 'Yes' : 'No'}</p>` : ''}
+                            ${insurance.specialRequirements ? `<p><strong>Special Requirements:</strong> ${insurance.specialRequirements}</p>` : ''}
+                        </div>
+                    `;
+                }
+
+                // Special Notes Review
+                if (bookingState.specialNotes) {
+                    reviewHtml += `
+                        <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                            <h4 style="margin-bottom: 15px;">📝 Special Notes & Requirements</h4>
+                            <p style="white-space: pre-wrap; color: var(--text-dark);">${bookingState.specialNotes}</p>
+                        </div>
+                    `;
+                }
+
+                reviewHtml += `
+                    <div class="cost-summary">
+                        <h4 style="margin-bottom: 15px;">Cost Breakdown</h4>
+                        ${bookingState.selectedServices.map(idx => `
+                            <div class="cost-item">
+                                <span>${services[idx].title}</span>
+                                <span>$${services[idx].basePrice.toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                        ${requiresFlight && requiresHotel && bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 1 ? `
+                            <div class="cost-item">
+                                <span>Multi-Country Arrangement Fee (${bookingState.selectedSchengenCountries.length - 1} extra countries)</span>
+                                <span>$${((bookingState.selectedSchengenCountries.length - 1) * 40).toFixed(2)}</span>
+                            </div>
+                        ` : ''}
+                        <div class="cost-item">
+                            <span>TOTAL AMOUNT</span>
+                            <span>$${totalCost.toFixed(2)}</span>
+                        </div>
+                    </div>
+                `;
+
+                content.innerHTML = reviewHtml;
+            }
+        }
+
+        function updateServiceRequirements() {
+            bookingState.requiresFlightHotel = bookingState.selectedServices.some(idx => 
+                services[idx].requiresFlightHotel
+            );
+            bookingState.requiresVisa = bookingState.selectedServices.some(idx => 
+                services[idx].requiresVisa
+            );
+        }
+
+        function toggleService(index) {
+            const service = services[index];
+            const serviceIndex = bookingState.selectedServices.indexOf(index);
+
+            if (service.isPackage) {
+                if (serviceIndex === -1) {
+                    bookingState.selectedServices = [index];
+                } else {
+                    bookingState.selectedServices = bookingState.selectedServices.filter(i => i !== index);
+                }
+            } else {
+                const packageSelected = bookingState.selectedServices.some(i => services[i].isPackage);
+                if (packageSelected) return;
+
+                if (serviceIndex === -1) {
+                    bookingState.selectedServices.push(index);
+                } else {
+                    bookingState.selectedServices = bookingState.selectedServices.filter(i => i !== index);
+                }
+            }
+
+            updateServiceRequirements();
+            renderBookingStep();
+        }
+
+        function updateTravelerCount(type, delta) {
+            const newValue = bookingState.travelers[type] + delta;
+            if (type === 'adults') {
+                bookingState.travelers[type] = Math.max(1, newValue);
+            } else {
+                bookingState.travelers[type] = Math.max(0, newValue);
+            }
+            renderBookingStep();
+        }
+
+        function handleDestinationChange(value) {
+            const countryIndex = parseInt(value);
+            if (!isNaN(countryIndex)) {
+                const country = countries[countryIndex];
+                bookingState.destinationCountry = country.name;
+                bookingState.isSchengen = country.isSchengen;
+                if (!bookingState.isSchengen) {
+                    bookingState.selectedSchengenCountries = [];
+                    bookingState.countryStays = [];
+                }
+            } else {
+                bookingState.destinationCountry = '';
+                bookingState.isSchengen = false;
+                bookingState.selectedSchengenCountries = [];
+                bookingState.countryStays = [];
+            }
+            renderBookingStep();
+        }
+
+        function toggleSchengenCountry(countryName) {
+            const index = bookingState.selectedSchengenCountries.indexOf(countryName);
+            if (index === -1) {
+                bookingState.selectedSchengenCountries.push(countryName);
+                bookingState.countryStays.push({ country: countryName, nights: 1 });
+            } else {
+                bookingState.selectedSchengenCountries.splice(index, 1);
+                bookingState.countryStays.splice(index, 1);
+            }
+            renderBookingStep();
+        }
+
+        function updateCountryStay(index, nights) {
+            if (!bookingState.countryStays[index]) {
+                bookingState.countryStays[index] = { country: bookingState.selectedSchengenCountries[index], nights: 1 };
+            }
+            bookingState.countryStays[index].nights = parseInt(nights) || 1;
+        }
+
+        function updateTravelerDetail(index, field, value) {
+            if (!bookingState.travelerDetails[index]) {
+                bookingState.travelerDetails[index] = {};
+            }
+            bookingState.travelerDetails[index][field] = value;
+        }
+
+        function updateFlightDetail(field, value) {
+            bookingState.flightDetails[field] = value;
+        }
+
+        function updateFlightLegDetail(legIndex, field, value) {
+            const legKey = `leg_${legIndex}`;
+            if (!bookingState.flightDetails[legKey]) {
+                bookingState.flightDetails[legKey] = {};
+            }
+            bookingState.flightDetails[legKey][field] = value;
+        }
+
+        function updateHotelDetail(field, value) {
+            bookingState.hotelDetails[field] = value;
+        }
+
+        function updateCountryHotelDetail(countryIndex, field, value) {
+            const hotelKey = `hotel_${countryIndex}`;
+            if (!bookingState.hotelDetails[hotelKey]) {
+                bookingState.hotelDetails[hotelKey] = {};
+            }
+            bookingState.hotelDetails[hotelKey][field] = value;
+        }
+
+        function updateInsuranceDetail(field, value) {
+            if (!bookingState.insuranceDetails) {
+                bookingState.insuranceDetails = {};
+            }
+            bookingState.insuranceDetails[field] = value;
+        }
+
+        function updateSpecialNotes(value) {
+            bookingState.specialNotes = value;
+        }
+
+        function nextBookingStep() {
+            if (bookingState.currentStep === 1) {
+                if (!bookingState.selectedServices.length) {
+                    alert('Please select at least one service');
+                    return;
+                }
+            }
+
+            if (bookingState.currentStep === 3) {
+                if (!bookingState.destinationCountry) {
+                    alert('Please select a destination country');
+                    return;
+                }
+                if (bookingState.isSchengen && bookingState.selectedSchengenCountries.length === 0) {
+                    alert('Please select at least one Schengen country');
+                    return;
+                }
+            }
+
+            if (bookingState.currentStep === 4) {
+                const { adults, children, infants } = bookingState.travelers;
+                const totalTravelers = adults + children + infants;
+                
+                for (let i = 0; i < totalTravelers; i++) {
+                    const traveler = bookingState.travelerDetails[i] || {};
+                    if (!traveler.name || !traveler.email || !traveler.passport) {
+                        alert(`Please fill all required details for Traveler ${i + 1}`);
+                        return;
+                    }
+                }
+
+                // Check which specific services are selected
+                const requiresFlight = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'flight-booking' || services[idx].key === 'complete-package'
+                );
+                const requiresHotel = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'hotel-booking' || services[idx].key === 'complete-package'
+                );
+                const requiresInsurance = bookingState.selectedServices.some(idx => 
+                    services[idx].key === 'travel-insurance'
+                );
+
+                // Validate flight details only if flight service is selected
+                if (requiresFlight) {
+                    const flight = bookingState.flightDetails || {};
+                    
+                    if (!flight.departureCity || !flight.arrivalCity || !flight.departureDate) {
+                        alert('Please fill all required flight details');
+                        return;
+                    }
+                }
+                
+                // Validate hotel details only if hotel service is selected
+                if (requiresHotel) {
+                    // Check hotel details for each country in multi-country scenario
+                    if (bookingState.isSchengen && bookingState.selectedSchengenCountries.length > 1) {
+                        for (let i = 0; i < bookingState.selectedSchengenCountries.length; i++) {
+                            const hotelKey = `hotel_${i}`;
+                            const countryHotel = bookingState.hotelDetails[hotelKey] || {};
+                            if (!countryHotel.city || !countryHotel.name) {
+                                alert(`Please fill hotel details for ${bookingState.selectedSchengenCountries[i]}`);
+                                return;
+                            }
+                        }
+                    } else {
+                        // Single country hotel check
+                        const hotel = bookingState.hotelDetails || {};
+                        if (!hotel.city || !hotel.name) {
+                            alert('Please fill all required hotel details');
+                            return;
+                        }
+                    }
+                }
+
+                // Check insurance details only if insurance service is selected
+                if (requiresInsurance) {
+                    const insurance = bookingState.insuranceDetails || {};
+                    if (!insurance.type || !insurance.coverage || !insurance.startDate || !insurance.endDate) {
+                        alert('Please fill all required travel insurance details');
+                        return;
+                    }
+                }
+            }
+
+            if (bookingState.currentStep === 5) {
+                alert(`Booking confirmed! Total: $${bookingState.totalCost.toFixed(2)}`);
+                closeBookingModal();
+                return;
+            }
+
+            bookingState.currentStep++;
+            renderBookingStep();
+        }
+
+        function prevBookingStep() {
+            if (bookingState.currentStep > 1) {
+                bookingState.currentStep--;
+                renderBookingStep();
+            }
+        }
+
+        // Original visa platform functions
+        function activateService(element, index) {
+            document.querySelectorAll('.service-icon-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            
+            // Show the corresponding page based on the index
+            if (index === 0) {
+                showPage('service', document.querySelectorAll('.nav-btn')[0]);
+            } else if (index === 1) {
+                showPage('flight-itinerary', document.querySelectorAll('.nav-btn')[0]);
+            } else if (index === 2) {
+                showPage('hotel-booking', document.querySelectorAll('.nav-btn')[0]);
+            } else if (index === 3) {
+                showPage('travel-insurance', document.querySelectorAll('.nav-btn')[0]);
+            } else if (index === 4) {
+                showPage('combo-deal', document.querySelectorAll('.nav-btn')[0]);
+            }
+        }
+
+        async function fetchLocationData() {
+            try {
+                const response = await fetch('https://ipapi.co/json/');
+                const data = await response.json();
+                const region = data.region || 'Not Available';
+                const countryCode = data.country_code || 'IN';
+                const flag = String.fromCodePoint(...[...countryCode].map(x => x.charCodeAt(0) + 127397));
+                document.getElementById('detectedCountry').innerHTML = `${flag} ${data.country_name || 'Unknown'}`;
+                document.getElementById('detectedNationality').innerHTML = `${flag} ${data.country_name || 'Unknown'}`;
+                document.getElementById('detectedRegion').innerHTML = `${region}`;
+            } catch (error) {
+                document.getElementById('detectedCountry').innerHTML = '🇮🇳 India';
+                document.getElementById('detectedNationality').innerHTML = '🇮🇳 India';
+                document.getElementById('detectedRegion').innerHTML = 'Punjab';
+            }
+        }
+
+        function initializeGuide() {
+            fetchLocationData();
+            displayCountries(currentCountries);
+            setupAlphabetFilter();
+            populateDropdown();
+            setTimeout(() => window.scrollTo(0, 0), 100);
+        }
+
+        function setupAlphabetFilter() {
+            const alphabetContainer = document.getElementById('alphabetButtons');
+            alphabetContainer.innerHTML = '';
+            const allBtn = document.createElement('button');
+            allBtn.className = 'alphabet-btn active';
+            allBtn.textContent = 'All';
+            allBtn.onclick = () => filterByAlphabet(null);
+            alphabetContainer.appendChild(allBtn);
+            for (let i = 65; i <= 90; i++) {
+                const letter = String.fromCharCode(i);
+                const btn = document.createElement('button');
+                btn.className = 'alphabet-btn';
+                btn.textContent = letter;
+                btn.onclick = () => filterByAlphabet(letter);
+                alphabetContainer.appendChild(btn);
+            }
+        }
+
+        function filterByAlphabet(letter) {
+            currentAlphabet = letter;
+            document.querySelectorAll('.alphabet-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (letter === null && btn.textContent === 'All') {
+                    btn.classList.add('active');
+                } else if (btn.textContent === letter) {
+                    btn.classList.add('active');
+                }
+            });
+            let filtered = currentCountries;
+            if (letter) {
+                filtered = currentCountries.filter(c => c.name.charAt(0).toUpperCase() === letter);
+            }
+            const selectedValue = document.getElementById('countrySelect').value;
+            if (selectedValue) {
+                filtered = filtered.filter(c => c.name.toLowerCase() === selectedValue.toLowerCase());
+            }
+            displayCountries(filtered);
+        }
+
+        function filterCountriesBySelected() {
+            const selectedValue = document.getElementById('countrySelect').value;
+            let filtered = currentCountries;
+            if (currentAlphabet) {
+                filtered = filtered.filter(c => c.name.charAt(0).toUpperCase() === currentAlphabet);
+            }
+            if (selectedValue) {
+                filtered = filtered.filter(c => c.name.toLowerCase() === selectedValue.toLowerCase());
+            }
+            displayCountries(filtered);
+        }
+
+        function populateDropdown() {
+            const dropdown = document.getElementById('countrySelect');
+            const sortedCountries = [...currentCountries].sort((a, b) => a.name.localeCompare(b.name));
+            sortedCountries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country.name;
+                option.textContent = country.name;
+                dropdown.appendChild(option);
+            });
+        }
+
+        function displayCountries(data) {
+            const countriesGrid = document.getElementById('countriesGrid');
+            const noResults = document.getElementById('noResults');
+            countriesGrid.innerHTML = '';
+            if (data.length === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+                const sorted = [...data].sort((a, b) => a.name.localeCompare(b.name));
+                sorted.forEach((country, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'country-card';
+                    card.style.animationDelay = `${index * 0.05}s`;
+                    card.innerHTML = `<div class="country-flag">${country.flag}</div><div class="country-name">${country.name}</div>`;
+                    card.onclick = () => navigateToCountry(country);
+                    countriesGrid.appendChild(card);
+                });
+            }
+        }
+
+        function navigateToCountry(country) {
+            document.querySelector('#detail .hero h1').textContent = `${country.flag} ${country.name} Visa For Indians`;
+            document.getElementById('detailBreadcrumb').textContent = `${country.name} Visa`;
+            document.querySelector('#detail .hero p').textContent = country.overview;
+            
+            let html = `<div class="quick-info">
+                <div class="info-card">
+                    <div class="info-icon">⏱️</div>
+                    <div class="info-title">Processing Time</div>
+                    <div class="info-content">${country.processingTime}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">💰</div>
+                    <div class="info-title">Visa Fee</div>
+                    <div class="info-content">${country.visaFee}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">📅</div>
+                    <div class="info-title">Validity</div>
+                    <div class="info-content">${country.validity}</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">✅</div>
+                    <div class="info-title">Success Rate</div>
+                    <div class="info-content">${country.successRate}</div>
+                </div>
+            </div>`;
+
+            if (country.visaCategories && country.visaCategories.length > 0) {
+                html += `<div class="section">
+                    <h2 class="section-title">Visa Categories</h2>
+                    <div class="section-content">
+                        <p>${country.overview}</p>
+                        <h3>Available Visa Types:</h3>
+                        <ul>${country.visaCategories.map(cat => `<li><strong>${cat.type}:</strong> ${cat.description}</li>`).join('')}</ul>
+                    </div>
+                </div>`;
+            }
+
+            if (country.sections && country.sections.length > 0) {
+                country.sections.forEach(section => {
+                    html += `<div class="section">
+                        <h2 class="section-title">${section.title}</h2>
+                        <div class="section-content">
+                            <p>${section.content}</p>`;
+                    if (section.subsections) {
+                        section.subsections.forEach(sub => {
+                            html += `<h3>${sub.heading}</h3><ul>${sub.items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+                        });
+                    }
+                    html += `</div></div>`;
+                });
+            }
+
+            if (country.faqs && country.faqs.length > 0) {
+                html += `<div class="section">
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <div class="section-content">
+                        ${country.faqs.map(faq => `
+                            <div class="faq-item">
+                                <div class="faq-question" onclick="toggleFAQ(this)">
+                                    <span>${faq.question}</span>
+                                    <span class="faq-toggle">+</span>
+                                </div>
+                                <div class="faq-answer">${faq.answer}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+
+            html += `<div class="cta-section">
+                <h2>Ready to Apply for ${country.name} Visa?</h2>
+                <p>Our expert team is available 24/7 to assist you with your visa application.</p>
+                <div class="cta-buttons">
+                    <a class="cta-button primary" onclick="goToUrl('/apply-visa')">FAQ</a>
+                    <a class="cta-button" onclick="goToUrl('/contact')">Talk to Expert</a>
+                </div>
+            </div>`;
+
+            document.getElementById('detailContent').innerHTML = html;
+            showPage('detail', document.querySelectorAll('.nav-btn')[2]);
+        }
+
+        function showPage(pageId, button) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            if (button) button.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+            document.querySelectorAll('.faq-answer').forEach(a => { if (a !== answer) a.classList.remove('active'); });
+            document.querySelectorAll('.faq-toggle').forEach(t => { if (t !== toggle) t.textContent = '+'; });
+            answer.classList.toggle('active');
+            toggle.textContent = answer.classList.contains('active') ? '−' : '+';
+        }
+
+        function goToUrl(path) { window.location.href = path; }
+
+        function setupScrollAnimations() {
+            const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.country-card').forEach(card => observer.observe(card));
+        }
+
+        document.addEventListener('click', function(e) {
+            const countryModal = document.getElementById('countryModal');
+            const bookingModal = document.getElementById('bookingModal');
+            if (e.target === countryModal) closeModal();
+            if (e.target === bookingModal) closeBookingModal();
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            generateCountries();
+            setupScrollAnimations();
+        });
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
